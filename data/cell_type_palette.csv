@@ -1,0 +1,116 @@
+a,level 1,level 3,level 4,cell_type,tissue_only (Y/N),color_hex
+immune,lymphoid_leukocyte,lymphoid_leukocyte,lymphoid,lymphocyte,,#105a70
+immune,lymphoid_leukocyte,T-cell,T-cell,t_cell,,#017691
+immune,lymphoid_leukocyte,T-cell,T-cell,double_negative_t_cell,,#769e98
+immune,lymphoid_leukocyte,T-cell,T-cell,double_positive_t_cell,Y,#117733
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,cd4_t_cell,,#28a75a
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,cd4_non_naive_t_cell,,#64b11e
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,cd4_memory_t_cell,,#a4e765
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,cd4_central_memory_t_cell,,#55AA22
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,cd4_cytotoxic_t_cell,,#99BB55
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,cd4_effector_memory_t_cell,,#6d7d4c
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,cd4_follicular_helper_t_cell,Y,#558877
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,cd4_helper_t_cell,Y,#668822
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,cd4_naive_t_cell,,#83a881
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,cd4_regulatory_t_cell,,#587b4e
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,th1_t_cell,Y,#44AA66
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,th17_t_cell,Y,#28a770
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,th22_t_cell,Y,#88BBAA
+immune,lymphoid_leukocyte,T-cell,CD4 T-cell,cd4_stem_cell_memory_t_cell,,#3e9d8f
+immune,lymphoid_leukocyte,T-cell,CD8 T-cell,cd8_t_cell,,#87c3ff
+immune,lymphoid_leukocyte,T-cell,CD8 T-cell,cd8_naive_t_cell,,#36b3ee
+immune,lymphoid_leukocyte,T-cell,CD8 T-cell,cd8_non_naive_t_cell,,#377eb8
+immune,lymphoid_leukocyte,T-cell,CD8 T-cell,cd8_memory_t_cell,,#2171b5
+immune,lymphoid_leukocyte,T-cell,CD8 T-cell,cd8_central_memory_t_cell,,#9ecae1
+immune,lymphoid_leukocyte,T-cell,CD8 T-cell,cd8_effector_memory_ra_t_cell,,#6baed6
+immune,lymphoid_leukocyte,T-cell,CD8 T-cell,cd8_effector_memory_t_cell,,#4292c6
+immune,lymphoid_leukocyte,T-cell,CD8 T-cell,cd8_t_cell#exhausted,,#08519c
+immune,lymphoid_leukocyte,T-cell,CD8 T-cell,cd8_tissue_resident_memory_t_cell,Y,#084594
+immune,lymphoid_leukocyte,T-cell,CD8 T-cell,cd8_stem_cell_memory_t_cell,,#08306b
+immune,lymphoid_leukocyte,T-cell,T-cell,gamma_delta_t_cell,,#AADDCC
+immune,lymphoid_leukocyte,T-cell,T-cell,gamma_delta_t_cell_non_vd2,,#00947d
+immune,lymphoid_leukocyte,T-cell,T-cell,gamma_delta_t_cell_vd2,,#bee1cb
+immune,lymphoid_leukocyte,T-cell,T-cell,nk_t_cell,,#59A5A9
+immune,lymphoid_leukocyte,T-cell,T-cell,mucosal_associated_invariant_t_cell_mait,,#68b395
+immune,lymphoid_leukocyte,T-cell,T-cell,type_i_nk_t_cell,,#80D1AC
+immune,lymphoid_leukocyte,innate_lymphoid,ILC,innate_lymphoid_cell,,#653983
+immune,lymphoid_leukocyte,innate_lymphoid,ILC,innate_lymphoid_cell_1,,#c2a48f
+immune,lymphoid_leukocyte,innate_lymphoid,ILC,innate_lymphoid_cell_2,,#a08069
+immune,lymphoid_leukocyte,innate_lymphoid,ILC,innate_lymphoid_cell_3,,#b58d6b
+immune,lymphoid_leukocyte,innate_lymphoid,ILC,innate_lymphoid_cell_precursor,,#7a6f6f
+immune,lymphoid_leukocyte,innate_lymphoid,NK,natural_killer_cell,,#a14fdb
+immune,lymphoid_leukocyte,innate_lymphoid,NK,natural_killer_cell_cd56_bright,,#6d3bb1
+immune,lymphoid_leukocyte,innate_lymphoid,NK,natural_killer_cell_cd56_bright#immature,,#6a51a3
+immune,lymphoid_leukocyte,innate_lymphoid,NK,natural_killer_cell_cd56_bright#tissue_resident,,#6a3d9a
+immune,lymphoid_leukocyte,innate_lymphoid,NK,natural_killer_cell_cd56_dim,,#b57edc
+immune,lymphoid_leukocyte,innate_lymphoid,NK,natural_killer_cell_cd56_dim#mature,,#c5a6db
+immune,lymphoid_leukocyte,B-cell,B-cell,b_cell,,#ff1493
+immune,lymphoid_leukocyte,B-cell,B-cell,memory_b_cell,,#db7093
+immune,lymphoid_leukocyte,B-cell,B-cell,atypical_memory_b_cell,,#c71585
+immune,lymphoid_leukocyte,B-cell,B-cell,class_switched_memory_b_cell,,#ff69b4
+immune,lymphoid_leukocyte,B-cell,B-cell,dark_zone_germinal_center_b_cell,,#b2326e
+immune,lymphoid_leukocyte,B-cell,B-cell,gray_zone_germinal_center_b_cell,,#d161a2
+immune,lymphoid_leukocyte,B-cell,B-cell,light_zone_germinal_center_b_cell,,#ffc0db
+immune,lymphoid_leukocyte,B-cell,B-cell,naive_b_cell,,#b06c8d
+immune,lymphoid_leukocyte,B-cell,B-cell,unswitched_memory_b_cell,,#b34a8b
+immune,lymphoid_leukocyte,B-cell,B-cell,transitional_stage_b_cell,,#e76d7f
+immune,lymphoid_leukocyte,B-cell,B-cell,germinal_center_b_cell,,#e8998c
+immune,lymphoid_leukocyte,B-cell,B-cell,follicular_b_cell ,Y,#fcb0b7
+immune,lymphoid_leukocyte,plasma_cell,plasma_cell,plasma_cell,,#a2408d
+immune,lymphoid_leukocyte,plasma_cell,plasma_cell,plasma_cell#iga_isotype,,#db78d5
+immune,lymphoid_leukocyte,plasma_cell,plasma_cell,plasma_cell#igg_isotype,,#e377c2
+immune,lymphoid_leukocyte,plasma_cell,plasma_cell,plasma_cell#igm_isotype,,#ba55d3
+immune,lymphoid_leukocyte,innate_lymphoid,DC,plasmacytoid_dendritic_cell,,#c3421a
+immune,myeloid_leukocyte,DC,DC,dendritic_cell,,#c8be50
+immune,myeloid_leukocyte,DC,DC,conventional_dendritic_cell,,#deb504
+immune,myeloid_leukocyte,DC,DC,conventional_dendritic_cell_1,,#FFDD44
+immune,myeloid_leukocyte,DC,DC,conventional_dendritic_cell_2,,#FFEE88
+immune,myeloid_leukocyte,DC,DC,conventional_dendritic_cell#activated,,#f9db5d
+immune,myeloid_leukocyte,DC,DC,monocyte_derived_dendritic_cell,,#D1B541
+immune,myeloid_leukocyte,DC,DC,pre_dendritic_cell ,,#f4f100
+immune,myeloid_leukocyte,monocyte,monocyte,monocyte,,#e37500
+immune,myeloid_leukocyte,monocyte,monocyte,classical_monocyte,,#d17f4b
+immune,myeloid_leukocyte,monocyte,monocyte,intermediate_monocyte,,#E49C39
+immune,myeloid_leukocyte,monocyte,monocyte,non_classical_monocyte,,#ffb148
+immune,myeloid_leukocyte,macrophage,macrophage,macrophage,,#851327
+immune,myeloid_leukocyte,macrophage,macrophage,macrophage#inflammatory_m1_like,Y,#c90d0d
+immune,myeloid_leukocyte,macrophage,macrophage,macrophage#recruited,Y,#d43c00
+immune,myeloid_leukocyte,macrophage,macrophage,macrophage#regulatory,Y,#78191f
+immune,myeloid_leukocyte,macrophage,macrophage,macrophage#suppressive_m2_like,Y,#d41900
+immune,myeloid_leukocyte,macrophage,macrophage,macrophage#tissue_resident#regulatory#lipid_associated,Y,#BB0011
+immune,myeloid_leukocyte,myeloid_leukocyte,myeloid_derived_suppressor_cell,myeloid_derived_suppressor_cell,,#DF4828
+immune,myeloid_leukocyte,myeloid_leukocyte,myeloid_leukocyte,myeloid_leukocyte,,#b15928
+immune,myeloid_leukocyte,granulocyte,granulocyte,granulocyte,,#fdae6b
+immune,myeloid_leukocyte,granulocyte,granulocyte,neutrophil_granulocyte,,#fd8d3c
+immune,myeloid_leukocyte,granulocyte,granulocyte,basophil_granulocyte,,#fdd0a2
+immune,myeloid_leukocyte,granulocyte,granulocyte,eosinophil_granulocyte,,#ff7f50
+immune,myeloid_leukocyte,granulocyte,granulocyte,mast_cell,Y,#fa8072
+immune,myeloid,platelet_thrombocyte,platelet_thrombocyte,platelet_thrombocyte,,#8c513b
+immune,myeloid,myeloid,erythrocyte,erythrocyte,,#987654
+immune,leukocyte,hematopoietic_stem_progenitor_cell,hematopoietic_stem_progenitor_cell,hematopoietic_stem_progenitor_cell,,#c37777
+non-immune,epithelium,epithelium,epithelium,epithelium_cell,Y,#90b13a
+non-immune,epithelium,epithelium,epithelium,absorptive_epithelium_cell,Y,#2e6b27
+non-immune,epithelium,epithelium,epithelium,endoderm_barrier_epithelium_cell,Y,#5a6f0c
+non-immune,epithelium,epithelium,epithelium,eccrine_sweat_gland_clear_cell,Y,#8ca252
+non-immune,epithelium,epithelium,epithelium,epithelium_secretory_progenitor_cell,Y,#637939
+non-immune,epithelium,epithelium,epithelium,tuft_cell,Y,#bcbd22
+non-immune,epithelium,epithelium,epithelium,paneth_cell,Y,#b5cf6b
+non-immune,epithelium,epithelium,epithelium,goblet_cell,Y,#cedb9c
+non-immune,epithelium,epithelium,epithelium,stem_progenitor_cell,Y,#b2c518
+non-immune,epithelium,skin,skin,melanocyte,Y,#e7ba52
+non-immune,epithelium,skin,skin,keratinocyte,Y,#e7cb94
+non-immune,endothelium,endothelium,endothelium,endothelium_cell,Y,#8b4513
+non-immune,endothelium,endothelium,endothelium,lymphatic_vessel_endothelium_cell,Y,#843c39
+non-immune,endothelium,endothelium,endothelium,vein_endothelium_cell,Y,#ad494a
+non-immune,hormone-secreting,endoderm_hormone_secreting,endoderm_hormone_secreting,enteroendocrine_cell,Y,#d6616b
+non-immune,hormone-secreting,endoderm_hormone_secreting,endoderm_hormone_secreting,myoepithelium_cell_of_exocrine_glands,Y,#e7969c
+non-immune,hormone-secreting,endoderm_hormone_secreting,endoderm_hormone_secreting,sense_organ_and_peripheral_neuron_supporting_cell,Y,#7b4173
+non-immune,extracellular matrix,stromal,fibroblast,fibroblast,Y,#a55194
+non-immune,extracellular matrix,stromal,fibroblast,myofibroblast,Y,#ce6dbd
+non-immune,extracellular matrix,stromal,pericyte,pericyte,Y,#de9ed6
+non-immune,extracellular matrix,stromal,smooth muscle,smooth_muscle_cell,Y,#e6550d
+non-immune,extracellular matrix,stromal,smooth muscle,vascular_smooth_muscle_cell,Y,#fc8d62
+other,other,other,other,other,,#999999
+other,other,other,other,unidentified,,#cccccc
+other,other,other,other,doublet,,#666666
+other,other,other,other,cell_unspecified,,#bbbbbb

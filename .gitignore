@@ -1,0 +1,8 @@
+# Generated plots (optional: remove this line if you want PDFs in git)
+output/
+Rplots.pdf
+
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user
