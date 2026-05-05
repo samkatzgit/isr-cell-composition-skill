@@ -82,7 +82,7 @@ When building binning from a per-feature table:
 | Optional filter | `treatment_group`, `cohort`, `arm`, `comparison`, `drug` |
 | Feature ID | `feature`, `feature_id`, `isr_feature_*` style ids |
 
-The repo script **`R/isr_composition_from_meta.R`** uses a **`CONFIG`** block at the top: set **`effect_col`**, **`cell_type_col`**, optional **`group_col`** / **`group_value`**, paths, and title. If a column is missing, **`stop()`** with the sorted **`names()`** of the data frame so the user can fix mapping quickly.
+The canonical figure layer is **`plot_isr_composition()`** in **[R/plot_isr_composition.R](../../../R/plot_isr_composition.R)** (arrow, Top 10% frame, bullet caption, palette-aware fill). The driver **`R/isr_composition_from_meta.R`** uses a **`CONFIG`** block at the top: set **`effect_col`**, **`cell_type_col`**, optional **`group_col`** / **`group_value`**, paths, and title, then calls **`plot_isr_composition()`**. If a column is missing, **`stop()`** with the sorted **`names()`** of the data frame so the user can fix mapping quickly.
 
 ## Cell-type colours (CSV in repo)
 

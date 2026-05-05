@@ -39,11 +39,44 @@ When the input is **one row per ISR feature** and column names are **not** the m
 3. **Optional slice:** **`treatment_group`**, **`cohort`**, **`arm`**, **`comparison`** — if multiple levels exist, **ask which level** or “all combined” before filtering.
 4. **Optional ID:** **`feature`**, **`feature_id`**, **`isr_id`** — not required for the plot but useful to assert **one row per feature**.
 
-If more than one column plausibly ranks features, **ask the user to pick one**, showing **2–4 suggestions** with column names verbatim. After mapping, use **[reference.md](reference.md)** `CONFIG` pattern in **`R/isr_composition_from_meta.R`** (or pass arguments into a wrapper function) so scripts stay reusable.
+If more than one column plausibly ranks features, **ask the user to pick one**, showing **2–4 suggestions** with column names verbatim. After mapping, use **`R/isr_composition_from_meta.R`** `CONFIG` (feature-level → bins) or call **`plot_isr_composition()`** in **`R/plot_isr_composition.R`** when the table is already long tidy—see **Canonical code in this repo** below.
 
 ### Column mapping (ggplot-ready long table)
 
 If the table is already **bin × cell_type**, map **`effect_bin`**, **`cell_type`**, and **`n`** / **`prop`** the same way: confirm names if they differ (`bin`, `decile`, `count`, `proportion`).
+
+## Canonical code in this repo (copy-paste)
+
+Use this when you want the **full house figure** in one call: **100% stacked bars**, **`scale_fill_manual`** from **`data/cell_type_palette.csv`**, **effect-rank arrow**, **Top 10%** frame on the left bin, **bold centered title**, **two-column legend** with **`presentation_cell_type`** labels, and a **bottom-left caption** `* min-max features per bin` (ASCII `*` / hyphen so default **`pdf()`** devices render cleanly; pass **`caption`** yourself for typographic **`•`** / en-dash when using **`cairo_pdf`** or similar).
+
+**From feature-level metadata CSV** (edit `CONFIG`, then from repo root):
+
+```r
+setwd("/path/to/curosor_plot_skill")
+source("R/isr_composition_from_meta.R")
+```
+
+That script sources **`R/presentation_cell_type.R`** and **`R/plot_isr_composition.R`**, bins by **`CONFIG$effect_col`**, completes counts, builds **`cell_type_colours`**, calls **`plot_isr_composition()`**, and writes **`CONFIG$out_pdf`**.
+
+**From an existing long table** `plot_dat` with **`effect_bin`**, **`cell_type`**, **`n`** (counts) and a named **`cell_type_colours`** vector aligned to factor levels (from **`data/cell_type_palette.csv`**):
+
+```r
+source("R/presentation_cell_type.R")
+source("R/plot_isr_composition.R")
+
+p <- plot_isr_composition(
+  plot_dat,
+  cell_type_colours = cell_type_colours,
+  title = "Cohort or arm label",
+  n_features_per_bin_range = c(21L, 22L) # min and max features per bin; builds "* …" caption (ASCII)
+)
+
+ggplot2::ggsave("figure.pdf", plot = p, width = 11, height = 7, bg = "white")
+```
+
+Override the caption entirely with **`caption = "• custom text"`** (and omit **`n_features_per_bin_range`**); use a UTF-8-capable graphics device if the caption is not ASCII. For **≠10** bins, pass **`n_bins = nlevels(plot_dat$effect_bin)`** if it cannot be inferred.
+
+Arrow **y** positions and **`plot.margin`** live in **`plot_isr_composition()`**; adjust there (or **`ggsave`** height) if the legend or arrow clips.
 
 ## Default ggplot recipe
 
@@ -56,7 +89,7 @@ If the table is already **bin × cell_type**, map **`effect_bin`**, **`cell_type
 7. **Theme:** white panel, **no grid**: **`theme_bw(base_size = 14)`** or **`theme_minimal()`** + **`theme(panel.grid = element_blank(), panel.background = element_rect(fill = "white"), plot.background = element_rect(fill = "white"))`**.
 8. **Legend:** **`theme(legend.position = "right")`** + **`guides(fill = guide_legend(ncol = 2))`** for long cell-type lists. Keep **`fill`** mapped to internal **`cell_type`** IDs; set **`scale_fill_manual(..., labels = function(b) presentation_cell_type(b))`** using **`R/presentation_cell_type.R`** so legends show presentation-style names (see [reference.md](reference.md)).
 
-Minimal skeleton (counts per bin × cell type):
+Minimal skeleton (counts per bin × cell type, **no** arrow / Top 10% — for quick drafts only):
 
 ```r
 library(ggplot2)
@@ -88,8 +121,8 @@ ggplot(data, aes(x = effect_bin, y = n, fill = cell_type)) +
 
 - **Title:** Bold, centered cohort/analysis title (e.g. condition arm); optional thin framing per [reference.md](reference.md).
 - **X-axis:** No numeric bin labels required; convey rank with a **horizontal arrow** under the bars (**“Largest effect sizes”** ← → **“Smallest effect sizes”**) and small ticks at bar positions—see reference.
-- **Leftmost bin:** Highlight **Top 10%** / strongest effects with a **rounded rectangle** outline and label above that bar—see reference (**ggforce** or equivalent).
-- **Caption:** Bullet form **`• <range> features per bin`** aligned bottom-left.
+- **Leftmost bin:** Highlight **Top 10%** / strongest effects with an outline and label above that bar; **`plot_isr_composition()`** uses a **square** frame (see [reference.md](reference.md) for **ggforce** rounded variants).
+- **Caption:** Range of features per bin, bottom-left; **`plot_isr_composition()`** defaults to ASCII **`* <min>-<max> features per bin`** for **`pdf()`** compatibility—override **`caption`** for **`•`** / en-dash when your device supports UTF-8.
 
 ## Export (`ggsave`)
 

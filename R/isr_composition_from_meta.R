@@ -29,6 +29,7 @@ CONFIG <- list(
 # title = NULL uses one treatment_group value or a generic title.
 
 source(file.path(repo_root, "R/presentation_cell_type.R"))
+source(file.path(repo_root, "R/plot_isr_composition.R"))
 
 require_cols <- function(df, cols, label = "data") {
   miss <- setdiff(cols, names(df))
@@ -104,17 +105,11 @@ plot_dat$cell_type <- factor(plot_dat$cell_type, levels = pal_use$cell_type)
 plot_dat <- plot_dat %>%
   complete(.data$effect_bin, .data$cell_type, fill = list(n = 0L))
 
-plot_dat <- plot_dat %>%
-  group_by(.data$effect_bin) %>%
-  mutate(prop = .data$n / sum(.data$n)) %>%
-  ungroup()
-
 cell_type_colours <- pal_use$color_hex
 names(cell_type_colours) <- pal_use$cell_type
 
 bin_sizes <- meta %>% count(.data$effect_bin, name = "k")
 feat_range <- range(bin_sizes$k)
-caption_txt <- sprintf("%d-%d features per bin", feat_range[[1L]], feat_range[[2L]])
 
 plot_title <- CONFIG$title
 if (is.null(plot_title)) {
@@ -128,37 +123,20 @@ if (is.null(plot_title)) {
   }
 }
 
-p <- ggplot(plot_dat, aes(x = effect_bin, y = prop, fill = cell_type)) +
-  geom_col(position = "stack", width = 1, colour = NA) +
-  scale_y_continuous(
-    "Proportion of features",
-    limits = c(0, 1),
-    breaks = c(0, 0.25, 0.5, 0.75, 1),
-    expand = c(0, 0)
-  ) +
-  scale_x_discrete(expand = ggplot2::expansion(add = 0.5)) +
-  scale_fill_manual(
-    values = cell_type_colours,
-    labels = function(breaks) presentation_cell_type(breaks),
-    drop = FALSE
-  ) +
-  labs(
-    title = plot_title,
-    fill = "Cell type",
-    x = NULL,
-    caption = caption_txt
-  ) +
-  theme_bw(base_size = 14) +
-  theme(
-    panel.grid = element_blank(),
-    legend.position = "right",
-    plot.background = element_rect(fill = "white", colour = NA),
-    panel.background = element_rect(fill = "white", colour = NA)
-  ) +
-  guides(fill = guide_legend(ncol = 2L, byrow = TRUE))
+p <- plot_isr_composition(
+  plot_dat,
+  cell_type_colours = cell_type_colours,
+  title = plot_title,
+  n_features_per_bin_range = feat_range
+)
 
-out_pdf <- file.path(repo_root, CONFIG$out_pdf)
-dir.create(dirname(out_pdf), recursive = TRUE, showWarnings = FALSE)
-ggsave(out_pdf, plot = p, width = 11, height = 7, bg = "white")
+out_raw <- Sys.getenv("ISR_COMPOSITION_OUT", "")
+out_file <- if (nzchar(out_raw)) {
+  if (startsWith(out_raw, "/")) out_raw else file.path(repo_root, out_raw)
+} else {
+  file.path(repo_root, CONFIG$out_pdf)
+}
+dir.create(dirname(out_file), recursive = TRUE, showWarnings = FALSE)
+ggplot2::ggsave(out_file, plot = p, width = 11, height = 7, bg = "white")
 
-message("Wrote ", out_pdf)
+message("Wrote ", out_file)
