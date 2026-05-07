@@ -1,6 +1,6 @@
 # ISR features — cell composition skill
 
-This repository packages a **Cursor Agent Skill** plus a small **R reference implementation** for a recurring genomics figure: **cell-type composition of ISR (integrated stress response) features across effect-size bins** — 100% stacked bars, effect-rank arrow, **Top 10%** callout, and lineage colours from a shared palette.
+This repository packages a **Cursor Agent Skill** plus a small **R reference implementation** for a recurring genomics figure: **cell-type composition of ISR features across effect-size bins** — 100% stacked bars, effect-rank arrow, **Top 10%** callout, and lineage colours from a shared palette.
 
 ![Example figure: stacked bars by effect bin with arrow and Top 10% label](docs/isr_composition_example.png)
 
